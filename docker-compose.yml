@@ -1,0 +1,56 @@
+x-bot-common: &bot-common
+  build:
+    context: .
+  restart: unless-stopped
+  env_file:
+    - .env
+  environment:
+    PROXYAPI_BASE_URL: ${PROXYAPI_BASE_URL}
+    PROXYAPI_KEY: ${PROXYAPI_KEY}
+    PROXYAPI_MODEL: ${PROXYAPI_MODEL}
+    PROXYAPI_TIMEOUT: ${PROXYAPI_TIMEOUT:-45}
+
+services:
+  wine-bot:
+    <<: *bot-common
+    command: ["python", "-m", "tourism_bots.bots.wine"]
+    environment:
+      PROXYAPI_BASE_URL: ${PROXYAPI_BASE_URL}
+      PROXYAPI_KEY: ${PROXYAPI_KEY}
+      PROXYAPI_MODEL: ${PROXYAPI_MODEL}
+      PROXYAPI_TIMEOUT: ${PROXYAPI_TIMEOUT:-45}
+      TELEGRAM_BOT_TOKEN: ${WINE_BOT_TOKEN}
+      PLATFORM_URL: ${WINE_PLATFORM_URL:-https://example.com/wine-tours}
+
+  eco-bot:
+    <<: *bot-common
+    command: ["python", "-m", "tourism_bots.bots.eco"]
+    environment:
+      PROXYAPI_BASE_URL: ${PROXYAPI_BASE_URL}
+      PROXYAPI_KEY: ${PROXYAPI_KEY}
+      PROXYAPI_MODEL: ${PROXYAPI_MODEL}
+      PROXYAPI_TIMEOUT: ${PROXYAPI_TIMEOUT:-45}
+      TELEGRAM_BOT_TOKEN: ${ECO_BOT_TOKEN}
+      PLATFORM_URL: ${ECO_PLATFORM_URL:-https://example.com/eco-tours}
+
+  active-bot:
+    <<: *bot-common
+    command: ["python", "-m", "tourism_bots.bots.active"]
+    environment:
+      PROXYAPI_BASE_URL: ${PROXYAPI_BASE_URL}
+      PROXYAPI_KEY: ${PROXYAPI_KEY}
+      PROXYAPI_MODEL: ${PROXYAPI_MODEL}
+      PROXYAPI_TIMEOUT: ${PROXYAPI_TIMEOUT:-45}
+      TELEGRAM_BOT_TOKEN: ${ACTIVE_BOT_TOKEN}
+      PLATFORM_URL: ${ACTIVE_PLATFORM_URL:-https://example.com/active-tours}
+
+  culture-bot:
+    <<: *bot-common
+    command: ["python", "-m", "tourism_bots.bots.culture"]
+    environment:
+      PROXYAPI_BASE_URL: ${PROXYAPI_BASE_URL}
+      PROXYAPI_KEY: ${PROXYAPI_KEY}
+      PROXYAPI_MODEL: ${PROXYAPI_MODEL}
+      PROXYAPI_TIMEOUT: ${PROXYAPI_TIMEOUT:-45}
+      TELEGRAM_BOT_TOKEN: ${CULTURE_BOT_TOKEN}
+      PLATFORM_URL: ${CULTURE_PLATFORM_URL:-https://example.com/culture-tours}

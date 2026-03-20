@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tourism-bots-monorepo"
+version = "0.1.0"
+description = "Monorepo with four aiogram Telegram bots for tourism segmentation."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "aiogram>=3.22,<4.0",
+  "httpx>=0.28,<0.29",
+  "python-dotenv>=1.0,<2.0",
+]
+
+[project.scripts]
+wine-bot = "tourism_bots.bots.wine:main"
+eco-bot = "tourism_bots.bots.eco:main"
+active-bot = "tourism_bots.bots.active:main"
+culture-bot = "tourism_bots.bots.culture:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
