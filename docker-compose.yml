@@ -54,3 +54,14 @@ services:
       PROXYAPI_TIMEOUT: ${PROXYAPI_TIMEOUT:-45}
       TELEGRAM_BOT_TOKEN: ${CULTURE_BOT_TOKEN}
       PLATFORM_URL: ${CULTURE_PLATFORM_URL:-https://example.com/culture-tours}
+
+  yoga-bot:
+    <<: *bot-common
+    command: ["python", "-m", "tourism_bots.bots.yoga"]
+    environment:
+      PROXYAPI_BASE_URL: ${PROXYAPI_BASE_URL}
+      PROXYAPI_KEY: ${PROXYAPI_KEY}
+      PROXYAPI_MODEL: ${PROXYAPI_MODEL}
+      PROXYAPI_TIMEOUT: ${PROXYAPI_TIMEOUT:-45}
+      TELEGRAM_BOT_TOKEN: ${YOGA_BOT_TOKEN}
+      PLATFORM_URL: ${YOGA_PLATFORM_URL:-https://example.com/wellness-tours}

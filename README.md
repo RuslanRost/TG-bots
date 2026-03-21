@@ -1,11 +1,12 @@
 # Tourism Bots Monorepo
 
-Монорепо на Python + `aiogram` с четырьмя Telegram-ботами:
+Монорепо на Python + `aiogram` с пятью Telegram-ботами:
 
 1. `WineBot` - винный туризм
 2. `EcoBot` - эко- и фермерский туризм
 3. `ActiveBot` - активный и природный туризм
 4. `CultureBot` - культурно-познавательный туризм
+5. `YogaBot` - мини-сессии релакса и оздоровительный туризм
 Общее для всех сервисов:
 
 - один кодовый базис и единая Docker-сборка
@@ -31,7 +32,8 @@
         ├── wine.py
         ├── eco.py
         ├── active.py
-        └── culture.py
+        ├── culture.py
+        └── yoga.py
 ```
 
 ## Локальный запуск
@@ -51,6 +53,7 @@ python -m tourism_bots.bots.wine
 python -m tourism_bots.bots.eco
 python -m tourism_bots.bots.active
 python -m tourism_bots.bots.culture
+python -m tourism_bots.bots.yoga
 ```
 
 ## Docker
